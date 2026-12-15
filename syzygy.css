@@ -1,0 +1,309 @@
+.syzygy {
+  background: #050505;
+  color: #fafafa;
+  --sheet: #191919;
+  --text: white;
+  font:
+    400 clamp(14px, 1.34vw, 23px) Mono,
+    monospace;
+  letter-spacing: 0.01em;
+}
+.syzygy main {
+  padding: 2vh 4%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+}
+.sky {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+.syzygy strong {
+  font: 430 1.2em DM;
+  letter-spacing: 0.73em;
+  gap: 1.2em;
+}
+.syzygy strong i,
+.light i {
+  width: 1.7em;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  border: 1px solid;
+  box-shadow: inset 0.55em 0 white;
+}
+.observe {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 29% 52% 19%;
+  flex: 1;
+  padding: 1vh 0 3vh;
+}
+.scope {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 66vh);
+  justify-self: center;
+}
+.scope svg {
+  width: 100%;
+  stroke: #fff;
+}
+.moon {
+  display: block;
+  background-image: var(--moon);
+  background-size: 600% 600%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.scope .moon {
+  position: absolute;
+  inset: 7.7%;
+}
+.reading h1 {
+  font: 220 5.2vw/0.98 DM;
+  letter-spacing: -0.067em;
+  margin: 0.29em 0 0.42em;
+  max-width: 5.1em;
+  text-wrap: balance;
+}
+.light i {
+  width: 1.3em;
+}
+.km {
+  position: relative;
+  justify-self: end;
+  top: -12%;
+  border-bottom: 1px solid #aaa;
+  padding: 0 3px 6px;
+}
+.km span {
+  display: block;
+}
+.km:before,
+.km:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 100%;
+  width: 6vw;
+  height: 1px;
+  background: #aaa;
+}
+.km:after {
+  right: calc(100% + 6vw);
+  width: 10vw;
+  transform: rotate(-30deg);
+  transform-origin: right;
+}
+.track {
+  display: flex;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+.track button {
+  width: 3.226%;
+  padding-top: 14px;
+  position: relative;
+}
+.track button:nth-child(even) i,
+.track button:nth-child(even) small {
+  visibility: hidden;
+}
+.track button i {
+  width: 174%;
+  margin-left: -37%;
+  pointer-events: none;
+  transition: scale 0.3s;
+}
+.track button:hover i {
+  scale: 1.1;
+}
+.track button small {
+  display: block;
+  width: 175%;
+  margin: 2.2vw 0 0 -37%;
+  font-size: 1vw;
+  white-space: nowrap;
+}
+.track:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #aaa;
+  bottom: 2vw;
+}
+.track button:after {
+  content: "";
+  position: absolute;
+  height: 1vw;
+  width: 1px;
+  background: white;
+  bottom: 1.5vw;
+}
+.needle {
+  position: absolute;
+  top: 3px;
+  bottom: 2vw;
+  width: 1px;
+  background: white;
+  pointer-events: none;
+  transition: left 0.23s var(--ease);
+}
+.needle:before {
+  content: "";
+  position: absolute;
+  background: #84cdff;
+  width: 8px;
+  height: 8px;
+  left: -3.5px;
+  border-radius: 50%;
+}
+.timeline input {
+  position: absolute;
+  width: 1px;
+  opacity: 0;
+}
+.timeline:focus-within .track {
+  outline: 1px solid #aaa;
+  outline-offset: 4px;
+}
+.syzygy footer {
+  margin-top: 1.8vh;
+}
+.syzygy button:hover,
+.syzygy a {
+  color: #84cdff;
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.month button {
+  height: 44px;
+}
+.month button[aria-pressed="true"] {
+  background: white;
+  color: black;
+}
+@media (max-width: 740px) {
+  .syzygy main {
+    padding: 1.5vh 6%;
+  }
+  .syzygy header {
+    font-size: clamp(10px, 3vw, 15px);
+  }
+  .syzygy strong {
+    letter-spacing: 0.42em;
+    gap: 0.75em;
+  }
+  .syzygy header .row {
+    gap: 5px;
+  }
+  .syzygy header .round {
+    width: 26px;
+    font-size: 14px;
+  }
+  .observe {
+    display: flex;
+    flex-direction: column;
+    padding: 1vh 0;
+    justify-content: center;
+    gap: 1.8vh;
+    align-items: stretch;
+  }
+  .scope {
+    order: -1;
+    width: min(90vw, 40dvh);
+    align-self: center;
+  }
+  .reading h1 {
+    font-size: clamp(38px, 10.5vw, 58px);
+    margin: 0.18em 0 0.3em;
+  }
+  .km {
+    display: flex;
+    justify-content: space-between;
+    border: none;
+  }
+  .km:before,
+  .km:after,
+  .playback span {
+    display: none;
+  }
+  .playback {
+    width: 44px;
+    height: 44px;
+    border: 1px solid;
+    border-radius: 50%;
+    justify-content: center;
+  }
+  .track button {
+    width: 14.2857%;
+  }
+  .track button:nth-child(n) i,
+  .track button:nth-child(n) small {
+    visibility: visible;
+    width: 100%;
+    margin-left: 0;
+  }
+  .track button:nth-child(n) i {
+    width: 82%;
+    margin: auto;
+  }
+  .track button small {
+    font-size: 2.4vw;
+    margin-top: 5vw;
+  }
+  .track:before,
+  .needle {
+    bottom: 5vw;
+  }
+  .track button:after {
+    height: 3vw;
+    bottom: 3.5vw;
+  }
+  .syzygy footer .row {
+    gap: 3px;
+  }
+  .syzygy footer {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 741px) {
+  .scope {
+    width: min(100%, calc(86vh - 10.5vw - 40px));
+  }
+  .observe {
+    padding: 0 0 1vh;
+  }
+  .syzygy footer {
+    margin-top: 1vh;
+  }
+  .track button:nth-child(even)[aria-pressed="true"] i,
+  .track button:nth-child(even)[aria-pressed="true"] small {
+    visibility: visible;
+  }
+  .track button:has(+ button:nth-child(even)[aria-pressed="true"]) i,
+  .track button:nth-child(even)[aria-pressed="true"] + button i,
+  .track button:has(+ button:nth-child(even)[aria-pressed="true"]) small,
+  .track button:nth-child(even)[aria-pressed="true"] + button small {
+    visibility: hidden;
+  }
+}
+@media (max-height: 640px) and (max-width: 740px) {
+  .scope {
+    width: min(82vw, 34dvh);
+  }
+}

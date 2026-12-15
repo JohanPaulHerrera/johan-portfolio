@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Johan Herrera · UI/UX Designer</title>
+    <meta
+      name="description"
+      content="Johan Herrera, UI/UX designer in South Florida. Explore five interactive design concepts for desktop and mobile."
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="viewer.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <div id="home">
+      <header id="top" class="between">
+        <a href="#top" class="row mark" aria-label="Johan Herrera, home">
+          <svg viewBox="0 0 54 36" width="51" fill="#0644ff" aria-hidden="true">
+            <path d="M1 26l9-6q2 8 9 6V9l11-8v14l11-3-11 8v5l-11 8Q4 39 1 26M42 10l10-7v23l-10 8z" />
+          </svg>
+          <span>UI/UX Designer</span>
+        </a>
+        <nav class="row">
+          <a href="#work">Work</a>
+          <a href="#about">Experience</a>
+          <a href="mailto:Johanpaulherrera@gmail.com">
+            Email
+            <i data-icon="arrow-up-right"></i>
+          </a>
+          <button aria-label="Menu" aria-expanded="false" data-icon="menu"></button>
+        </nav>
+      </header>
+      <main>
+        <section class="between name">
+          <h1>Johan Herrera</h1>
+          <p>
+            South Florida
+            <br />
+            English / Spanish
+          </p>
+        </section>
+        <section id="work">
+          <div class="between views">
+            <h2>Selected work (05)</h2>
+            <div class="row">
+              <button aria-pressed="true">Gallery</button>
+              /
+              <button aria-pressed="false">Index</button>
+            </div>
+          </div>
+          <div id="gallery">
+            <section id="about">
+              <h2>Experience</h2>
+              <details>
+                <summary>
+                  <strong>Spreezy.ai</strong>
+                  <span>Lead UI/UX Designer</span>
+                  <time>Jul — Oct 2026</time>
+                </summary>
+                <p>I led UI/UX design for an AI shopping app in a part-time role.</p>
+              </details>
+              <details>
+                <summary>
+                  <strong>Product Manager Accelerator</strong>
+                  <span>UX Design Intern</span>
+                  <time>Jul — Oct 2026</time>
+                </summary>
+                <p>I worked on digital products as a UX design intern.</p>
+              </details>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer class="between">
+        <a href="mailto:Johanpaulherrera@gmail.com">
+          Johanpaulherrera@gmail.com
+          <i data-icon="arrow-up-right"></i>
+        </a>
+        <a href="#top" aria-label="Back to top"><i data-icon="arrow-up"></i></a>
+      </footer>
+    </div>
+    <section id="studio" hidden aria-label="Interactive project">
+      <div class="studiohead between">
+        <a class="row back" href="#work">
+          <span data-icon="arrow-left"></span>
+          <span>Work</span>
+        </a>
+        <h2 tabindex="-1"></h2>
+        <div class="row devices">
+          <button
+            aria-label="Desktop layout"
+            aria-pressed="true"
+            data-device="d"
+            data-icon="monitor"
+          ></button>
+          <button
+            aria-label="Mobile layout"
+            aria-pressed="false"
+            data-device="m"
+            data-icon="smartphone"
+          ></button>
+        </div>
+        <button class="row notes" aria-label="Design notes">
+          <span data-icon="info"></span>
+          <span>Design notes</span>
+        </button>
+        <a class="next row" href="#work" aria-label="Next project">
+          Next
+          <span data-icon="arrow-right"></span>
+        </a>
+      </div>
+      <div class="viewport"></div>
+    </section>
+    <dialog aria-labelledby="summary"></dialog>
+
+    <script src="icons.js"></script>
+    <script src="home.js"></script>
+    <script src="viewer.js"></script>
+  </body>
+</html>

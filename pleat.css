@@ -1,0 +1,269 @@
+.pleat {
+  background: #36dfe0;
+  color: #030f11;
+  --sheet: #edffff;
+}
+.pleat main {
+  padding: 0 3vw;
+  max-width: 1920px;
+  min-height: 100dvh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+.pleat main > header {
+  height: clamp(70px, 10vh, 112px);
+  border-bottom: 2px solid;
+}
+.pleat strong {
+  font-size: clamp(32px, 3.4vw, 57px);
+  letter-spacing: -0.05em;
+}
+.pleat h1 {
+  font-size: clamp(24px, 2.7vw, 42px);
+  letter-spacing: -0.058em;
+}
+.pleat main > header button,
+.instruction button {
+  font-size: clamp(16px, 1.8vw, 29px);
+  font-weight: 650;
+}
+.lesson {
+  flex: 1;
+  position: relative;
+  padding: 3vh 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4vh;
+}
+.counter {
+  font-size: 2.8vw;
+  letter-spacing: -0.08em;
+}
+.counter b {
+  font-size: 4.55em;
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  font-weight: 850;
+  margin-right: 0.06em;
+}
+.instruction {
+  width: 33%;
+}
+.instruction h2 {
+  font-size: min(5.6vw, 10vh);
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+.instruction p {
+  font-size: clamp(18px, 2.22vw, 35px);
+  line-height: 1.17;
+  letter-spacing: -0.035em;
+  margin: 2.6vh 0 3.5vh;
+}
+.instruction p:where(:not(:empty)) {
+  text-wrap: pretty;
+}
+.instruction button {
+  min-height: 44px;
+}
+.art {
+  width: 68%;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.art > * {
+  position: absolute;
+  width: 100%;
+  max-height: 99%;
+  object-fit: contain;
+}
+.art > *:is(svg) {
+  height: 100%;
+}
+.art .hint {
+  height: 100%;
+  pointer-events: none;
+}
+.pleat img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 5% 48%, 5% 37%, 0 37%);
+  mask-image: radial-gradient(ellipse 65% 65% at 51% 51%, black 71%, transparent 104%);
+}
+.art svg:not(.hint),
+.film svg {
+  filter: drop-shadow(0 12px 6px #00494f36);
+}
+.art polygon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pleat footer {
+  padding: 1.5vh 0 2.7vh;
+  gap: 1.5vw;
+}
+.film {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+}
+.film button {
+  width: 11%;
+  font-size: 14px;
+}
+.film figure {
+  height: clamp(56px, 7.3vw, 118px);
+  display: grid;
+  place-items: center;
+}
+.film svg,
+.film img {
+  width: 100%;
+}
+.film button[aria-pressed="true"] figure {
+  outline: 2px solid;
+}
+.film button:hover {
+  transform: translateY(-5px);
+}
+.pleat footer .btn {
+  width: 18vw;
+  font-size: clamp(17px, 2vw, 32px);
+  border-radius: 5px;
+  padding: 12px;
+  background: #032d30;
+}
+.foldlink {
+  width: 100%;
+  border-top: 1px solid #0004;
+  text-align: left;
+}
+.pleat button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .pleat main {
+    padding: 0 5%;
+  }
+  .pleat h1,
+  .pleat main > header button span {
+    display: none;
+  }
+  .pleat main > header {
+    height: 62px;
+  }
+  .pleat main > header button {
+    padding: 10px;
+  }
+  .lesson {
+    gap: 0;
+    padding: 16px 0;
+  }
+  .counter {
+    font-size: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .counter b {
+    font-size: 3.7em;
+  }
+  .art {
+    width: 100%;
+    height: clamp(215px, 35dvh, 65vw);
+    position: relative;
+    margin: -25px 0 0;
+  }
+  .instruction {
+    width: 100%;
+  }
+  .instruction h2 {
+    max-width: 8em;
+    font-size: clamp(37px, 10vw, 55px);
+  }
+  .instruction p {
+    margin: 10px 0;
+    font-size: 19px;
+  }
+  .pleat footer {
+    flex-wrap: wrap;
+    gap: 10px 4px;
+  }
+  .pleat footer .btn {
+    width: 100%;
+    font-size: 20px;
+  }
+  .pleat footer .round {
+    width: 30px;
+  }
+  .film figure {
+    height: 40px;
+  }
+  .film button {
+    font-size: 12px;
+    min-height: 52px;
+  }
+}
+
+.pleat img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 49%, 7% 48%, 7% 35%, 0 35%);
+  mask-image:
+    linear-gradient(90deg, transparent, black 0.9% 98%, transparent),
+    linear-gradient(transparent, black 1.5% 97%, transparent);
+  mask-composite: intersect;
+}
+.art .hint {
+  opacity: 0;
+}
+.art .hint path {
+  stroke: #121212;
+  stroke-width: 2;
+}
+.art .wing {
+  transform-origin: 40% 66%;
+  transform-box: view-box;
+}
+.art .paperMotion {
+  background: #36dfe0;
+}
+.art .paperMotion path {
+  stroke: #333;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.pleat main > header button {
+  min-width: 44px;
+}
+.instruction p {
+  font-size: clamp(18px, min(2.2vw, 3.5vh), 35px);
+}
+@media (min-width: 741px) and (max-aspect-ratio: 6/5) {
+  .lesson {
+    gap: 3vh;
+  }
+  .counter b {
+    font-size: 11vw;
+  }
+  .art {
+    width: 66%;
+  }
+}
+@media (min-width: 741px) and (min-aspect-ratio: 17/10) {
+  .counter b {
+    font-size: 18vh;
+  }
+  .lesson {
+    gap: 2.8vh;
+  }
+  .film figure {
+    height: 10vh;
+  }
+  .instruction h2 {
+    font-size: 9vh;
+  }
+}

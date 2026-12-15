@@ -1,0 +1,304 @@
+.sillage {
+  --wine: #640621;
+  font-weight: 440;
+}
+.sillage main > header strong,
+.sillage h1,
+.sillage h2,
+.total,
+.poster p,
+.stub b {
+  font:
+    400 4vw/0.99 Italic,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  font-style: italic;
+}
+.sillage nav {
+  gap: 4vw;
+}
+.sillage nav button:hover {
+  color: var(--wine);
+  text-decoration: underline;
+}
+.sillage main > header .round {
+  display: none;
+}
+.theater {
+  display: grid;
+  grid-template-columns: 1fr max(440px, 40%);
+  min-height: calc(100dvh - clamp(68px, 8.7vh, 92px));
+}
+.poster {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  padding: 2.6vw 3vw;
+  background: #aaa;
+}
+.poster img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 50%;
+  animation: arrive 1.5s var(--ease);
+}
+@keyframes arrive {
+  from {
+    transform: scale(1.13);
+  }
+}
+.poster:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#0004, transparent 50%, #0003);
+}
+.poster span {
+  text-transform: uppercase;
+  letter-spacing: 0.48em;
+  font-size: 1.32vw;
+}
+.sillage h1 {
+  font-size: min(12.6vw, 19vh);
+  margin-left: -0.05em;
+}
+.poster p {
+  font-size: 2.4vw;
+}
+.booking {
+  padding: 3vh 2.65vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.9vh;
+}
+.sillage h2,
+.total {
+  color: var(--wine);
+  font-size: clamp(46px, 5.45vw, 110px);
+}
+.date {
+  border: 1px solid #aaa;
+  font-size: clamp(16px, 1.6vw, 26px);
+  gap: 0;
+}
+.date button {
+  min-height: 44px;
+}
+.date button:hover {
+  color: var(--wine);
+}
+.house {
+  padding: 1.6vh 0 1vh;
+}
+.stage {
+  width: 92%;
+  margin: auto;
+  height: clamp(46px, 6.6vh, 92px);
+  text-align: center;
+  padding-top: 2%;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  border-top: 1px solid;
+  border-radius: 50% 50% 0 0 / 95% 95% 0 0;
+}
+.seats .row {
+  gap: 0;
+}
+.seats small {
+  width: 6%;
+  text-align: center;
+}
+.seats button {
+  flex: 1;
+  height: clamp(34px, 5.1vh, 70px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  top: 0;
+  translate: 0 var(--y);
+}
+.seats button:after,
+.legend span:before {
+  content: "";
+  display: inline-block;
+  width: 66%;
+  aspect-ratio: 1.18;
+  border: 1px solid;
+  border-radius: 2px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: background 0.22s;
+}
+.seats button[aria-pressed="true"]:after,
+.legend span:nth-child(2):before {
+  background: var(--wine);
+  border-color: var(--wine);
+}
+.seats button:disabled:after,
+.legend span:last-child:before {
+  background: #ccc;
+  border-color: #ccc;
+}
+.seats button:enabled:hover:after {
+  outline: 1px solid var(--wine);
+  outline-offset: 2px;
+}
+.legend {
+  font-size: clamp(12px, 1.1vw, 18px);
+  padding: 1vh 0;
+  gap: 6%;
+}
+.legend span:before {
+  width: 1em;
+  margin-right: 0.5em;
+  vertical-align: middle;
+}
+.total {
+  font-size: clamp(24px, 2.5vw, 45px);
+  border-top: 1px solid #bbb;
+  padding-top: 2vh;
+}
+.sillage .btn {
+  border-radius: 0;
+  font-weight: 450;
+  font-size: clamp(17px, 1.6vw, 27px);
+}
+.sillage .ink {
+  background: var(--wine);
+}
+.sillage .ink:hover {
+  background: #370211;
+}
+.sillage dialog h2 {
+  font-size: 40px;
+}
+.venues button {
+  display: flex;
+  width: 100%;
+  padding: 16px 0;
+  border-top: 1px solid #ccc;
+}
+.stub {
+  padding: 20px;
+  background: #f5eff1;
+}
+.stub b {
+  color: var(--wine);
+  font-size: 36px;
+}
+.stub .between {
+  border-top: 1px dashed;
+}
+@media (max-width: 780px) {
+  .sillage main > header {
+    height: 56px;
+    padding: 0 5%;
+  }
+  .sillage main > header strong {
+    font-size: 34px;
+  }
+  .sillage main > header .round {
+    display: flex;
+  }
+  .sillage nav {
+    display: none;
+  }
+  .theater {
+    display: block;
+  }
+  .poster {
+    height: clamp(175px, 28vh, 330px);
+    padding: 5vw;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .poster img {
+    object-position: center 35%;
+  }
+  .poster:before {
+    background: linear-gradient(40deg, #0009, transparent 70%);
+  }
+  .poster span {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+  }
+  .sillage h1 {
+    font-size: clamp(52px, 16vw, 80px);
+  }
+  .poster p {
+    font-size: 18px;
+  }
+  .booking {
+    padding: 18px 5%;
+    gap: 12px;
+    max-width: 500px;
+    margin: auto;
+  }
+  .sillage h2 {
+    font-size: clamp(38px, 11vw, 53px);
+  }
+  .house {
+    padding: 6px 0;
+  }
+  .stage {
+    height: 40px;
+  }
+  .seats button {
+    height: clamp(29px, 4.3vh, 42px);
+  }
+  .legend {
+    gap: 4%;
+    font-size: 11px;
+  }
+  .date {
+    font-size: 15px;
+  }
+  .total {
+    padding-top: 12px;
+  }
+}
+
+@media (min-width: 781px) {
+  .poster {
+    background: linear-gradient(120deg, #949494, #c6c6c6);
+  }
+  .poster img {
+    height: 80%;
+    top: auto;
+    bottom: 0;
+    mask-image: linear-gradient(transparent, black 12%);
+    object-position: 54% 30%;
+  }
+  .sillage h1 {
+    font-size: min(12.45vw, 17vh);
+  }
+}
+@media (max-width: 780px) {
+  .poster {
+    height: clamp(164px, 25vh, 300px);
+  }
+  .booking {
+    padding: 14px 5%;
+    gap: 10px;
+  }
+  .date {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .sillage .btn {
+    padding: 12px;
+  }
+  .legend {
+    font-size: clamp(10px, 2.9vw, 14px);
+  }
+}

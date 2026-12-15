@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Design study · Johan Herrera</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="helio.css" />
+    <link rel="stylesheet" href="pleat.css" />
+    <link rel="stylesheet" href="sillage.css" />
+    <link rel="stylesheet" href="syzygy.css" />
+    <link rel="stylesheet" href="inkling.css" />
+  </head>
+  <body>
+    <main></main>
+    <dialog aria-labelledby="sheet-title"></dialog>
+    <div class="notice" role="status"></div>
+    <script src="icons.js"></script>
+    <script src="common.js"></script>
+    <script src="lunar.js"></script>
+    <script src="helio.js"></script>
+    <script src="sillage.js"></script>
+    <script src="pleat.js"></script>
+    <script src="syzygy.js"></script>
+    <script src="inkling.js"></script>
+    <script>
+      const designs = { helio, sillage, pleat, syzygy, inkling };
+      const key = new URLSearchParams(location.search).get("project");
+      (Object.hasOwn(designs, key) ? designs[key] : helio)();
+    </script>
+  </body>
+</html>

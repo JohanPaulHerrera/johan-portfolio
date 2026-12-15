@@ -1,0 +1,233 @@
+.inkling {
+  background: #ffa3d4;
+  color: #070307;
+  --sheet: #ffa3d4;
+  font-weight: 650;
+}
+.inkling main {
+  width: 94%;
+  margin: auto;
+  max-width: 1580px;
+  padding-bottom: 3vh;
+}
+.inkling main > header {
+  padding: 1.7vh 0;
+  border-bottom: 3px solid;
+  gap: 1vw;
+}
+.inkling header img {
+  width: min(44%, 55vh);
+  mix-blend-mode: multiply;
+}
+.inkling header .row {
+  font-size: clamp(14px, 1.48vw, 26px);
+  gap: 1.5vw;
+}
+.inkling h1,
+.inkling h2 {
+  font:
+    900 1.25em Italic,
+    Georgia,
+    serif;
+  font-style: italic;
+  letter-spacing: -0.05em;
+}
+.inkling time {
+  padding: 0 1.4vw;
+  border-inline: 2px solid;
+  font-variant-numeric: tabular-nums;
+}
+.inkling header button:hover {
+  text-decoration: underline;
+}
+.game {
+  display: grid;
+  grid-template-columns: min(46vw, 71vh) 1fr;
+  gap: 5%;
+  padding-top: 4vh;
+  justify-content: center;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  background: black;
+  gap: 2px;
+  padding: 3px;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  align-self: start;
+}
+.board button {
+  position: relative;
+  background: #ffa3d4;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  line-height: 1;
+}
+.board small {
+  font-size: 4.1cqw;
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  font-weight: 680;
+}
+.board b {
+  font-size: 11.4cqw;
+  position: absolute;
+  top: 24%;
+  font-weight: 900;
+}
+.board .word {
+  background: #fff;
+}
+.board button[aria-pressed="true"] {
+  background: #ff398f;
+}
+.board .wrong:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #ac0034;
+  transform: rotate(-45deg);
+}
+.clues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1%;
+  font-size: min(1.85vw, 3vh);
+  position: relative;
+  align-content: start;
+}
+.clues h2 {
+  font-size: 1.95em;
+  margin-bottom: 0.35em;
+}
+.clues button {
+  display: flex;
+  gap: 0.6em;
+  min-height: 1.8em;
+  text-align: left;
+  position: relative;
+  font-weight: 540;
+  letter-spacing: -0.035em;
+}
+.clues button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.clues button[aria-pressed="true"]:before {
+  content: "☞";
+  position: absolute;
+  right: 108%;
+  top: -0.36em;
+  font-size: 1.8em;
+}
+.clues img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 45%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+  mix-blend-mode: multiply;
+}
+.hintbar,
+.keys {
+  display: none;
+}
+.paused .game,
+.paused .hintbar {
+  visibility: hidden;
+}
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1150px) {
+  .inkling main {
+    width: min(92%, 520px);
+    padding-bottom: 12px;
+  }
+  .inkling main > header {
+    display: block;
+    padding: 6px 0;
+  }
+  .inkling header img {
+    width: min(97%, 33vh);
+    margin: auto;
+  }
+  .inkling header .row {
+    justify-content: center;
+    gap: 3vw;
+    font-size: clamp(13px, 3.6vw, 18px);
+  }
+  .inkling .round {
+    width: 31px;
+    height: 38px;
+  }
+  .inkling h1,
+  .clues {
+    display: none;
+  }
+  .game {
+    display: block;
+    padding: 1.6vh 0;
+  }
+  .board {
+    width: min(100%, 47vh);
+    margin: auto;
+  }
+  .hintbar {
+    display: flex;
+    border-block: 2px solid;
+    padding: 5px 0;
+    font-size: 16px;
+    line-height: 1.12;
+  }
+  .keys {
+    display: block;
+    padding-top: 1vh;
+  }
+  .keys .center {
+    gap: 1vw;
+    margin-top: 5px;
+  }
+  .keys button {
+    background: white;
+    border-radius: 5px;
+    width: 9.1%;
+    height: clamp(37px, 5.8dvh, 56px);
+    box-shadow: 0 2px #a95c88;
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+  .keys button:active {
+    background: #ff398f;
+  }
+  .keys button:last-child[aria-label="Backspace"] {
+    width: 14%;
+  }
+}
+
+.inkling header img,
+.clues img {
+  mix-blend-mode: normal;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 2% 98%, transparent),
+    linear-gradient(transparent, #000 3% 97%, transparent);
+  mask-composite: intersect;
+}
+.clues img {
+  right: 5%;
+  height: 46%;
+}
+.inkling header img {
+  mask-image: linear-gradient(90deg, transparent, #000 1% 99%, transparent);
+}
+@media (max-height: 630px) and (max-width: 500px) {
+  .inkling header img {
+    width: 26vh;
+  }
+  .board {
+    width: min(100%, 45vh);
+  }
+}

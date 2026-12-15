@@ -1,0 +1,82 @@
+#studio {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #dedede;
+}
+.studiohead {
+  background: #fff;
+  gap: 24px;
+  padding: 10px 3%;
+  font-weight: 600;
+}
+.studiohead h2 {
+  font-size: 20px;
+  letter-spacing: -0.05em;
+  outline: none;
+}
+.studiohead .row {
+  gap: 8px;
+}
+.studiohead .devices {
+  margin: auto;
+  background: #eee;
+  border-radius: 35px;
+  gap: 0;
+  padding: 3px;
+}
+.devices button {
+  width: 48px;
+  height: 38px;
+  border-radius: 30px;
+}
+.devices button[aria-pressed="true"] {
+  color: white;
+  background: #171713;
+}
+.viewport {
+  flex: 1;
+  position: relative;
+}
+.viewport iframe {
+  border: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: white;
+}
+.framed iframe {
+  border-radius: 36px;
+  outline: 8px solid #151513;
+  box-shadow: 0 17px 42px #15151527;
+}
+@media (max-width: 760px) {
+  .studiohead {
+    padding: 8px 3%;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .studiohead h2 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .studiohead .back span + span,
+  .notes span + span {
+    display: none;
+  }
+  .devices button {
+    width: 39px;
+  }
+  .studiohead .notes,
+  .studiohead .back {
+    justify-content: center;
+    min-width: 30px;
+    height: 41px;
+  }
+  .studiohead .devices {
+    margin: 0 auto;
+  }
+}
