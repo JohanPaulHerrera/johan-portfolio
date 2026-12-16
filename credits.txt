@@ -1,4 +1,4 @@
-Moon imagery and daily measurements: NASA Scientific Visualization Studio, Ernie Wright. https://svs.gsfc.nasa.gov/5587/ (January 2026, 12:00 UTC). No NASA endorsement implied.
+Moon imagery and measurements at four-hour intervals: NASA Scientific Visualization Studio, Ernie Wright. https://svs.gsfc.nasa.gov/5587/ (January 2026, interpolated between samples). No NASA endorsement implied.
 Cyanotypes, dancer, paper crane, mascot and cover artwork are generated concept illustrations.
 Traditional crane fold reference: https://origami.me/crane/
 

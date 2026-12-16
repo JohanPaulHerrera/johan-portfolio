@@ -32,7 +32,7 @@ const projects = [
       "Lunar observatory",
       "One month of moonlight",
       "A fixed dial makes it easier to compare two days. The desktop timeline shows a month at a glance. A seven-day window on mobile keeps each date easy to tap.",
-      "January 2026 imagery and measurements come from NASA’s Scientific Visualization Studio. Each frame shows the northern hemisphere view at noon UTC.",
+      "January 2026 imagery and measurements come from NASA’s Scientific Visualization Studio. The animation blends four-hour samples. Select a date to see the northern hemisphere view at noon UTC.",
       "space",
     ],
     [

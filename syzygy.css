@@ -110,7 +110,7 @@
   user-select: none;
 }
 .track button {
-  width: 3.226%;
+  flex: 0 0 calc(100% / 31);
   padding-top: 14px;
   position: relative;
 }
@@ -157,7 +157,7 @@
   width: 1px;
   background: white;
   pointer-events: none;
-  transition: left 0.23s var(--ease);
+  will-change: transform;
 }
 .needle:before {
   content: "";
@@ -249,7 +249,7 @@
     justify-content: center;
   }
   .track button {
-    width: 14.2857%;
+    flex-basis: calc(100% / 7);
   }
   .track button:nth-child(n) i,
   .track button:nth-child(n) small {
@@ -291,19 +291,82 @@
   .syzygy footer {
     margin-top: 1vh;
   }
-  .track button:nth-child(even)[aria-pressed="true"] i,
-  .track button:nth-child(even)[aria-pressed="true"] small {
-    visibility: visible;
-  }
-  .track button:has(+ button:nth-child(even)[aria-pressed="true"]) i,
-  .track button:nth-child(even)[aria-pressed="true"] + button i,
-  .track button:has(+ button:nth-child(even)[aria-pressed="true"]) small,
-  .track button:nth-child(even)[aria-pressed="true"] + button small {
-    visibility: hidden;
-  }
 }
 @media (max-height: 640px) and (max-width: 740px) {
   .scope {
     width: min(82vw, 34dvh);
   }
+}
+
+.scope .moon canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+.scope .moon.loaded {
+  background-image: none;
+  background-color: #000;
+}
+.scope .moon {
+  overflow: hidden;
+}
+.strip {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  will-change: transform;
+}
+.track {
+  cursor: ew-resize;
+}
+.track button {
+  touch-action: pan-y;
+}
+.track button[aria-pressed="true"] small {
+  color: #98d6ff;
+}
+.needle {
+  left: 0;
+  z-index: 1;
+  background: linear-gradient(#98d6ff, rgba(152, 214, 255, 0.22) 65%, #98d6ff);
+}
+.needle:before {
+  box-shadow: 0 0 11px #84cdff80;
+}
+.playback {
+  min-width: 9.4em;
+}
+.reading h1 {
+  min-height: 1.96em;
+  display: grid;
+  align-content: center;
+}
+.km span,
+.light,
+.clock,
+.reading > span {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 740px) {
+  .track {
+    overflow: clip;
+    overflow-clip-margin: 1px;
+  }
+  .playback {
+    min-width: 44px;
+  }
+  .reading h1 {
+    max-width: none;
+    min-height: 0;
+    font-size: clamp(29px, 9.7vw, 50px);
+    white-space: nowrap;
+  }
+  .track button small {
+    font-size: clamp(9px, 2.45vw, 14px);
+  }
+}
+
+.strip button {
+  min-width: 0;
 }
