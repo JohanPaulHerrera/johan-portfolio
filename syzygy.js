@@ -56,7 +56,7 @@ function syzygy() {
     }
     $(".light").innerHTML = "<i></i>" + Math.round(percent) + "% illuminated";
     $(".km span").textContent = km.toLocaleString("en-US") + " km";
-    let start = innerWidth <= 740 ? Math.min(24, Math.max(0, day - 3)) : 0,
+    let start = innerWidth <= 740 ? (dragState?.dates[0] ?? Math.min(24, Math.max(0, day - 3))) : 0,
       count = innerWidth <= 740 ? 7 : 31;
     all(".track button").forEach((b, j) => {
       b.hidden = j < start || j >= start + count;
@@ -107,26 +107,34 @@ function syzygy() {
     },
   };
   $("input").oninput = (e) => actions.day(e.target.value);
-  let down = false,
-    t = $(".track");
-  function drag(e) {
-    let b = t.getBoundingClientRect(),
-      a = all(".track button:not([hidden])");
-    if (!a.length) return;
-    let x = Math.max(0, Math.min(a.length - 1, Math.floor(((e.clientX - b.x) / b.width) * a.length)));
-    actions.day(a[x].dataset.do.split(":")[1]);
+
+  const track = $(".track");
+  let dragState = null;
+  function scrub(e) {
+    const { bounds, dates } = dragState;
+    let col = Math.max(
+      0,
+      Math.min(dates.length - 1, Math.floor(((e.clientX - bounds.x) / bounds.width) * dates.length)),
+    );
+    if (dates[col] !== day) paint(dates[col]);
   }
-  t.onpointerdown = (e) => {
-    if (innerWidth > 740) {
-      down = true;
-      t.setPointerCapture(e.pointerId);
-      drag(e);
-    }
+  track.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    stop();
+    dragState = {
+      bounds: track.getBoundingClientRect(),
+      dates: all(".track button:not([hidden])").map((b) => Number(b.dataset.do.split(":")[1])),
+    };
+    track.setPointerCapture(e.pointerId);
+    scrub(e);
   };
-  t.onpointermove = (e) => {
-    if (down) drag(e);
+  track.onpointermove = (e) => {
+    if (dragState && track.hasPointerCapture(e.pointerId)) scrub(e);
   };
-  t.onlostpointercapture = () => (down = false);
+  track.onlostpointercapture = () => {
+    dragState = null;
+    paint(day);
+  };
   window.addEventListener("resize", () => paint(day));
   document.addEventListener("keydown", (e) => {
     if (!dlg.open && e.target.tagName !== "INPUT" && ["ArrowLeft", "ArrowRight"].includes(e.key))

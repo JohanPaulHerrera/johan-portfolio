@@ -139,7 +139,8 @@ function inkling() {
       select(+v, true);
     },
     advance(v) {
-      select(dir * 5 + line() + +v, true);
+      let order = [0, 1, 2, 3, 4, 6, 7, 8, 9, 5];
+      select(order[(order.indexOf(dir * 5 + line()) + +v + 10) % 10], true);
     },
     flip() {
       dir = 1 - dir;

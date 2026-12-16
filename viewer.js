@@ -69,6 +69,8 @@ function route() {
   document.title = active[1] + " · Johan Herrera";
   $(".studiohead h2").textContent = active[1];
   $(".next").href = "#" + projects[(i + 1) % 5][0];
+  $(".next").setAttribute("aria-label", "Next project, " + projects[(i + 1) % 5][1]);
+  $(".next").title = projects[(i + 1) % 5][1];
   frame = document.createElement("iframe");
   frame.title = active[1] + " interactive concept";
   frame.src = "demo.html?project=" + hash;
@@ -90,9 +92,16 @@ function route() {
       { duration: 540, easing: "cubic-bezier(.16,.86,.19,1)" },
     );
 }
+dlg.addEventListener("click", (e) => {
+  if (e.target === dlg) {
+    let r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      dlg.close();
+  }
+});
 $(".notes").onclick = () => {
   let [k, n, c, t, a, b] = active;
-  dlg.innerHTML = `<header class="between"><span class="mono">${c} / Concept</span><button aria-label="Close" class="round">${ico("x")}</button></header><h2 id="summary">${t}</h2><p>${a}</p><p>${b}</p><button class="btn ink">Try ${n} ${ico("arrow-right")}</button>`;
+  dlg.innerHTML = `<header class="between"><span class="mono">${c} / Concept</span><button aria-label="Close" class="round">${ico("x")}</button></header><h2 id="summary">${t}</h2><p>${a}</p><p>${b}</p><section class="exercise"><h3>Try it</h3><p>${exercises[k]}</p></section><button class="btn ink">Back to ${n} ${ico("arrow-right")}</button>`;
   all("dialog button").forEach((b) => (b.onclick = () => dlg.close()));
   dlg.showModal();
 };
